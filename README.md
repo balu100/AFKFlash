@@ -4,7 +4,7 @@ A lightweight World of Warcraft Retail addon that flashes the client icon and sh
 
 ## Compatibility and installation
 
-Targets Retail 12.1.7 (Interface 120107); live-client validation is pending. Extract to `World of Warcraft/_retail_/Interface/AddOns/AFKFlash/` so that AFKFlash.toc and all five Lua modules listed by it are directly inside the addon directory.
+Maintainer-tested on WoW Retail 12.0.0–12.2.0 (including the 12.2.0 PTR). Later 12.x patches are expected to work if the relevant APIs remain compatible, but are not yet verified. Extract to `World of Warcraft/_retail_/Interface/AddOns/AFKFlash/` so that AFKFlash.toc and all five Lua modules listed by it are directly inside the addon directory.
 
 ## Features
 
@@ -34,4 +34,4 @@ Original creator: **dressmachine**. Existing TOC author attribution is retained.
 
 ## Source and redistribution
 
-The original [AFKFlash project by dressmachine](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. No separate redistribution permission has been verified here; do not infer an open-source license from this repository's public visibility. Redistribution rights have not been independently verified. The v1.1.0 build is a preview pending live-client validation; it does not establish a new license or grant redistribution rights.
+The original [AFKFlash project by dressmachine](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. No separate redistribution permission has been verified here; do not infer an open-source license from this repository's public visibility. The maintainer has reported live-client compatibility, but this release does not establish a new license or grant redistribution rights.
