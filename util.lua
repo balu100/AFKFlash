@@ -1,20 +1,26 @@
-function PPrint(msg)
-	print(WrapTextInColorCode("[AFKFlash] ", "ff00ff00") .. msg)
+local _, ns = ...
+function ns.Print(msg)
+    print(WrapTextInColorCode("[AFKFlash] ", "ff00ff00") .. msg)
 end
 
-function WhisperMain(msg)
-	if WhisperTarget == nil then
-		return
-	end
-	SendChatMessage("(AFKFlash) " .. msg, "WHISPER", "Common", WhisperTarget)
+function ns.ReadAFK()
+    local ok, value = pcall(UnitIsAFK, "player")
+    if not ok or (issecretvalue and issecretvalue(value)) then return nil end
+    return not not value
 end
 
-function UpdateAutoClearAFKCVar()
-	-- whispers sent when AFK remove the AFK flag,
-	-- so autoClearAFK must be disabled whenever there is a whisper target
-	if WhisperTarget ~= nil then
-		SetCVar("autoClearAFK", 0)
-	else
-		SetCVar("autoClearAFK", 1)
-	end
+function ns.Whisper(msg)
+    if type(WhisperTarget) ~= "string" or WhisperTarget == "" then return end
+    if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown() then return end
+    if C_ChatInfo and C_ChatInfo.AreOutgoingAddonChatMessagesRestricted and C_ChatInfo.AreOutgoingAddonChatMessagesRestricted() then return end
+    local afk = ns.ReadAFK()
+    if afk == nil then return end
+    -- Do not clear the player's AFK flag by sending an automatic whisper.
+    if afk and GetCVar("autoClearAFK") ~= "0" then return end
+    local send = C_ChatInfo and C_ChatInfo.SendChatMessage or SendChatMessage
+    if send then pcall(send, "(AFKFlash) " .. msg, "WHISPER", nil, WhisperTarget) end
+end
+
+function ns.Flash()
+    if FlashClientIcon then FlashClientIcon() end
 end

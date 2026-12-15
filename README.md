@@ -1,94 +1,37 @@
 # AFKFlash
 
-AFKFlash is a lightweight notification addon designed to help players manage long queue times in **World of Warcraft**. It alerts you when your character becomes AFK so you can return before being logged out and losing your queue position.
+A lightweight World of Warcraft Retail addon that flashes the client icon and shows a popup on entering AFK. It does not simulate input, keep the player online, or change the game's AFK settings.
 
-> ⚠️ This addon **does not prevent AFK** and does not automate gameplay. It only provides notifications.
+## Compatibility and installation
 
----
+Targets Retail 12.1.7 (Interface 120107); live-client validation is pending. Extract to `World of Warcraft/_retail_/Interface/AddOns/AFKFlash/` so that AFKFlash.toc and all five Lua modules listed by it are directly inside the addon directory.
 
-## ✨ Features
+## Features
 
-* 🔔 **Taskbar Flash Notifications**
-  Flashes the game client icon when AFK is detected.
+- Taskbar flash and in-game popup upon entering AFK.
+- Optional reminder approximately 20 minutes after detection; actual logout timing is controlled by the game and is not guaranteed.
+- Optional whisper notifications to a configured character. AFK whispers are skipped if your existing autoClearAFK setting could clear AFK, and whispers are skipped during chat restrictions. The addon never changes the CVar.
+- The popup's "I'm back!" button clears AFK only when clicked by the player. Dismiss does not change AFK.
+- Repeated player flag events do not restart an existing timer. Reloads and relogs can restart the estimate.
 
-* 🪟 **In‑Game Popup Alerts**
-  Displays a visible warning window inside the game.
+## Commands
 
-* ⏱ **Pre‑Logout Reminder**
-  Sends a follow‑up alert approximately **5–10 minutes** before logout.
+| Command | Function |
+| --- | --- |
+| /afkflash | Help |
+| /afkflash status | Show settings |
+| /afkflash toggle-afk-alert | Toggle initial popup/flash/whisper |
+| /afkflash toggle-logout-alert | Toggle estimated logout reminder |
+| /afkflash toggle-return-alert | Toggle return whisper |
+| /afkflash set-whisper-target Character-Realm | Configure recipient |
+| /afkflash set-whisper-target | Disable whispers |
 
-* 💬 **Optional Whisper Notifications**
-  Configure a character to receive whisper alerts — useful when running multiple clients.
-
-* 🎮 **Minimal & Lightweight**
-  No automation, no gameplay interaction, fully compliant with Blizzard addon policies.
-
----
-
-## 📦 Installation
-
-1. Download or clone this repository.
-2. Extract the folder into your WoW Classic AddOns directory:
-
-```
-World of Warcraft/_Retail;Classic_/Interface/AddOns/
-```
-
-3. Ensure the folder structure looks like:
-
-```
-AddOns/
-  AFKFlash/
-    AFKFlash.toc
-    AFKFlash.lua
-```
-
-4. Launch the game and enable **AFKFlash** in the AddOns list.
-
----
-
-## ⚙️ Usage
-
-Use the slash command below to configure the addon:
-
-```
-/afkflash
-```
-
-Available functionality includes:
-
-* Setting a whisper target for alerts
-* Adjusting notification behavior
-* Enabling or disabling visual alerts
-
----
-
-## 🧠 How It Works
-
-AFKFlash monitors the AFK state of your character and triggers notification events:
-
-1. Detects when AFK status activates
-2. Flashes the client icon and shows an in‑game popup
-3. Sends a second reminder shortly before logout
-
-No input automation or anti‑AFK actions are performed.
-
----
-
-## ❗ Compliance Notice
-
-Blizzard’s policies prohibit addons that simulate activity or prevent AFK automatically. AFKFlash is strictly a **notification system** and does not attempt to bypass game mechanics.
-
----
-
-## 🐞 Issues & Contributions
-
-Found a bug or have an idea?
-
-* Open an Issue with clear reproduction steps
-* Submit a Pull Request with improvements
-
----
+Settings are saved account-wide. Initial and logout alerts default on; return whispers default off. On restricted/secret AFK data the addon waits for a readable state rather than attempting to bypass restrictions.
 
 ## Credits
-* Original Creator: **dressmachine**
+
+Original creator: **dressmachine**. Existing TOC author attribution is retained.
+
+## Source and redistribution
+
+The original [AFKFlash project by dressmachine](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. No separate redistribution permission has been verified here; do not infer an open-source license from this repository's public visibility. Redistribution rights have not been independently verified. The v1.1.0 build is a preview pending live-client validation; it does not establish a new license or grant redistribution rights.

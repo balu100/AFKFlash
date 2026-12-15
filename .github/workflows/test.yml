@@ -1,0 +1,34 @@
+name: Lua checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: find . -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+      - run: lua5.1 tests/afk.lua
+      - run: lua5.1 tests/settings.lua
+  release-preview:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.1.0 preview if not already released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! grep -Fxq '## Version: 1.1.0' AFKFlash.toc; then
+            exit 0
+          fi
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          git archive --format=zip --prefix=AFKFlash/ -o AFKFlash-v1.1.0.zip HEAD AFKFlash.toc util.lua dialogs.lua slash.lua handlers.lua main.lua README.md CHANGELOG.md
+          gh release create v1.1.0 AFKFlash-v1.1.0.zip --target "$GITHUB_SHA" --title "AFKFlash v1.1.0" --prerelease --notes "Fix AFK state transitions, timers, saved settings and whisper handling without changing player CVars. Targets Retail 12.1.7. Lua syntax and mocked regression tests passed; live-client behavior remains unverified. Original author attribution and license notice retained in README."
