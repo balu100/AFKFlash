@@ -31,3 +31,7 @@ Settings are saved account-wide. Initial and logout alerts default on; return wh
 ## Credits
 
 Original creator: **dressmachine**. Existing TOC author attribution is retained.
+
+## Source and redistribution
+
+The original [AFKFlash project by dressmachine](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. No separate redistribution permission has been verified here; do not infer an open-source license from this repository's public visibility. A public release is pending confirmation of the applicable rights and live-client validation.
