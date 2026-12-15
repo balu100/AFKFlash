@@ -11,7 +11,7 @@ jobs:
       - run: find . -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
       - run: lua5.1 tests/afk.lua
       - run: lua5.1 tests/settings.lua
-  release-preview:
+  release:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -19,7 +19,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish v1.1.0 preview if not already released
+      - name: Publish or promote v1.1.0 stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -28,7 +28,10 @@ jobs:
             exit 0
           fi
           if gh release view v1.1.0 >/dev/null 2>&1; then
+            if [ "$(gh release view v1.1.0 --json isPrerelease --jq .isPrerelease)" = "true" ]; then
+              gh release edit v1.1.0 --prerelease=false --latest
+            fi
             exit 0
           fi
           git archive --format=zip --prefix=AFKFlash/ -o AFKFlash-v1.1.0.zip HEAD AFKFlash.toc util.lua dialogs.lua slash.lua handlers.lua main.lua README.md CHANGELOG.md
-          gh release create v1.1.0 AFKFlash-v1.1.0.zip --target "$GITHUB_SHA" --title "AFKFlash v1.1.0" --prerelease --notes "Fix AFK state transitions, timers, saved settings and whisper handling without changing player CVars. Targets Retail 12.1.7. Lua syntax and mocked regression tests passed; live-client behavior remains unverified. Original author attribution and license notice retained in README."
+          gh release create v1.1.0 AFKFlash-v1.1.0.zip --target "$GITHUB_SHA" --title "AFKFlash v1.1.0" --latest --notes "Fix AFK state transitions, timers, saved settings and whisper handling without changing player CVars. Targets Retail 12.1.7. Lua syntax and mocked regression tests passed; live-client behavior remains unverified. Original author attribution and license notice retained in README."
