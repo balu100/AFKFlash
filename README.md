@@ -1,37 +1,36 @@
 # AFKFlash
 
-A lightweight World of Warcraft Retail addon that flashes the client icon and shows a popup on entering AFK. It does not simulate input, keep the player online, or change the game's AFK settings.
+**Notice when World of Warcraft marks you AFK, even if the game is in the background.** AFKFlash flashes the taskbar icon and shows an in-game popup. It does not simulate input or keep you online.
 
-## Compatibility and installation
+[Install from CurseForge](https://www.curseforge.com/wow/addons/afkflash-continued) · [Download a release](https://github.com/balu100/AFKFlash/releases/latest) · [Changelog](CHANGELOG.md)
 
-Maintainer-tested on WoW Retail 12.0.0–12.2.0 (including the 12.2.0 PTR). Later 12.x patches are expected to work if the relevant APIs remain compatible, but are not yet verified. Extract to `World of Warcraft/_retail_/Interface/AddOns/AFKFlash/` so that AFKFlash.toc and all five Lua modules listed by it are directly inside the addon directory.
+## Quick start
 
-## Features
+1. Install through CurseForge, or extract the release ZIP into `World of Warcraft/_retail_/Interface/AddOns/`. The result should be `AddOns/AFKFlash/AFKFlash.toc`, with the Lua files alongside it.
+2. Log in and run `/afkflash status` to see which alerts are enabled. Initial alerts and the reminder are on by default; return whispers are off.
 
-- Taskbar flash and in-game popup upon entering AFK.
-- Optional reminder approximately 20 minutes after detection; actual logout timing is controlled by the game and is not guaranteed.
-- Optional whisper notifications to a configured character. AFK whispers are skipped if your existing autoClearAFK setting could clear AFK, and whispers are skipped during chat restrictions. The addon never changes the CVar.
-- The popup's "I'm back!" button clears AFK only when clicked by the player. Dismiss does not change AFK.
-- Repeated player flag events do not restart an existing timer. Reloads and relogs can restart the estimate.
+**Compatibility:** Maintainer-tested on Retail 12.0.0–12.2.0, including the 12.2.0 PTR. Later patches are not verified.
+
+## What it does
+
+- **On AFK:** flashes the client icon and shows a popup.
+- **Still AFK:** when enabled, shows a reminder about 20 minutes after detection. This is measured from detection, not a countdown to logout. WoW controls the actual logout time. Reloading or logging in again can restart the estimate.
+- **Optional whispers:** can send alerts to a character you configure. Whispers are skipped while chat is restricted, and AFK whispers are skipped when the existing `autoClearAFK` setting could clear AFK. The addon never changes that setting.
+- **Back at the keyboard:** only clicking **I'm back!** clears AFK. Dismissing the popup does not.
 
 ## Commands
 
-| Command | Function |
+| Command | Action |
 | --- | --- |
-| /afkflash | Help |
-| /afkflash status | Show settings |
-| /afkflash toggle-afk-alert | Toggle initial popup/flash/whisper |
-| /afkflash toggle-logout-alert | Toggle estimated logout reminder |
-| /afkflash toggle-return-alert | Toggle return whisper |
-| /afkflash set-whisper-target Character-Realm | Configure recipient |
-| /afkflash set-whisper-target | Disable whispers |
+| `/afkflash` · `/afkflash status` | Show help or the current settings |
+| `/afkflash toggle-afk-alert` | Toggle the initial popup, flash, and configured whisper |
+| `/afkflash toggle-logout-alert` | Toggle the estimated reminder |
+| `/afkflash toggle-return-alert` | Toggle the return whisper |
+| `/afkflash set-whisper-target Character-Realm` | Set the whisper recipient |
+| `/afkflash set-whisper-target` | Disable whispers |
 
-Settings are saved account-wide. Initial and logout alerts default on; return whispers default off. On restricted/secret AFK data the addon waits for a readable state rather than attempting to bypass restrictions.
+Settings are saved account-wide. If the game restricts AFK or chat data, the addon waits for a readable state. Version 1.1.2 rechecks AFK when the restriction ends and can show an overdue reminder without polling.
 
-## Credits
+## Source and credits
 
-Original creator: **dressmachine**. Existing TOC author attribution is retained.
-
-## Source and redistribution
-
-The original [AFKFlash project by dressmachine](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. No separate redistribution permission has been verified here; do not infer an open-source license from this repository's public visibility. The maintainer has reported live-client compatibility, but this release does not establish a new license or grant redistribution rights.
+[`handlers.lua`](handlers.lua) handles AFK transitions and reminder timing; [`dialogs.lua`](dialogs.lua) defines the popups. Original addon by **dressmachine**. The [original CurseForge project](https://www.curseforge.com/wow/addons/afkflash) is listed as All Rights Reserved. Public source visibility is not an open-source license, and this continuation does not grant redistribution rights.
