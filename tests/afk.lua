@@ -31,3 +31,7 @@ state=false
 ns.OnFlagChange(nil, "PLAYER_FLAGS_CHANGED", "player")
 assert(timers[2].cancelled)
 print("AFK transition tests passed")
+
+-- The CI entry point also exercises chat-lockdown recovery.
+local testDir = (arg[0]:match("^(.*[/\\])") or "")
+dofile(testDir .. "restrictions.lua")
