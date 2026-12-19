@@ -1,5 +1,5 @@
 ## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
-## Version: 1.1.1
+## Version: 1.1.2
 ## Title: AFK Flash
 ## Notes: Flashes client when AFK
 ## Author: Olklo
